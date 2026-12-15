@@ -22,7 +22,8 @@ void main() {
     final r = RouteConfig.defaultRoute();
     expect(r.withPlace(6, 'isalo').isValid, isFalse); // G non chef-lieu
     expect(r.withPlace(1, 'antananarivo').isValid, isFalse); // doublon
-    expect(RouteConfig.parse('x,y').isValid, isFalse);
+    // un parcours enregistré invalide est remplacé par le parcours par défaut
+    expect(RouteConfig.parse('x,y').ids, r.ids);
     expect(RouteConfig.parse(null).ids, r.ids);
   });
 
