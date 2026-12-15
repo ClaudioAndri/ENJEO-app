@@ -48,6 +48,12 @@ jobs:
           sed -i -E 's/compileSdk(Version)?[ =]+flutter\.compileSdkVersion/compileSdk = 36/' android/app/build.gradle*
           grep -n "applicationId\|minSdk\|targetSdk\|compileSdk" android/app/build.gradle* || true
 
+      - name: Icône de l'application
+        run: |
+          cp -r android_icons/res/. android/app/src/main/res/
+          sed -i 's|android:icon="[^"]*"|android:icon="@mipmap/ic_launcher"|' android/app/src/main/AndroidManifest.xml
+          grep -n "android:icon" android/app/src/main/AndroidManifest.xml
+
       - name: Dépendances
         run: flutter pub get
 
@@ -56,7 +62,7 @@ jobs:
 
       # Le numéro de build augmente à chaque lancement : Google Play l'exige à chaque envoi.
       - name: Construire l'AAB
-        run: flutter build appbundle --release --build-name=0.1.0 --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release --build-name=2.0.0 --build-number=${{ github.run_number }}
 
       - name: Signer l'AAB avec la clé d'envoi
         env:
