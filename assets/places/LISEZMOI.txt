@@ -1,0 +1,2 @@
+Dépose ici les photos des lieux : <identifiant>.jpg (ex. isalo.jpg), 800x500 px environ, moins de 200 Ko.
+Voir PHOTOS-A-AJOUTER.md.

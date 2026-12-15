@@ -6,9 +6,12 @@ import '../game_logic/ai.dart';
 import '../game_logic/engine.dart';
 import '../l10n/strings.dart';
 import '../models.dart';
+import '../route/places.dart';
+import '../route/route_config.dart';
 import '../theme.dart';
 import '../widgets/bus_icon.dart';
 import '../widgets/common.dart';
+import '../widgets/place_photo.dart';
 import '../widgets/route_board.dart';
 import 'victory_screen.dart';
 
@@ -33,6 +36,7 @@ class _GameScreenState extends State<GameScreen> {
   int gen = 0; // change à chaque nouvelle partie : annule les animations en cours
   String message = '';
   int focus = 0; // joueur dont le bus est suivi par la caméra
+  Place? arrival; // lieu d'étape atteint (carte photo affichée un instant)
 
   PlayerConfig get currentPlayer => widget.players[game.current];
 
@@ -55,6 +59,7 @@ class _GameScreenState extends State<GameScreen> {
     game = Game(widget.players.length);
     viz = List<int>.filled(widget.players.length, garagePos);
     focus = 0;
+    arrival = null;
     revealedIndex = null;
     revealedValue = null;
     busy = false;
@@ -118,6 +123,11 @@ class _GameScreenState extends State<GameScreen> {
     }
     if (_stale(g)) return;
 
+    // Arrivée sur une borne d'étape (12, 24, … 60) : carte photo du lieu.
+    if (!ev.win && ev.moved && ev.to > 0 && ev.to < goalPos && ev.to % segLen == 0) {
+      setState(() => arrival = RouteConfig.current.place(ev.to ~/ segLen));
+    }
+
     // Effets et message
     var msg = '';
     if (ev.win) {
@@ -165,6 +175,7 @@ class _GameScreenState extends State<GameScreen> {
     }
 
     setState(() {
+      arrival = null;
       revealedIndex = null;
       revealedValue = null;
       busy = false;
@@ -228,22 +239,60 @@ class _GameScreenState extends State<GameScreen> {
             children: [
               _topBar(),
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(18),
-                    child: RouteBoard(
-                      positions: viz,
-                      players: widget.players,
-                      current: focus,
-                      focus: focus,
+                child: Stack(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(18),
+                        child: RouteBoard(
+                          positions: viz,
+                          players: widget.players,
+                          current: focus,
+                          focus: focus,
+                        ),
+                      ),
                     ),
-                  ),
+                    if (arrival != null) _arrivalCard(arrival!),
+                  ],
                 ),
               ),
               _bottomPanel(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  /// Carte « postcard » : photo du lieu d'étape que le bus vient d'atteindre.
+  Widget _arrivalCard(Place place) {
+    return Positioned(
+      top: 12,
+      left: 28,
+      right: 28,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          color: AppColors.cream,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10)],
+        ),
+        child: Row(
+          children: [
+            SizedBox(width: 96, height: 64, child: PlacePhoto(place: place)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                L10n.tr('arrived_at', {'place': place.name}),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                  color: AppColors.ink,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

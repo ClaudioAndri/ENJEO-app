@@ -1,4 +1,4 @@
-# ENJEO — TAXIBE (version de test)
+# ENJEO — TAXIBE (version 2.0)
 
 Jeu de course de taxi-brousse malagasy (Flutter). Cette archive contient le code ;
 GitHub construit l'APK Android pour toi.
@@ -46,3 +46,10 @@ signé avec ta clé d'envoi. Il se lance à la main : onglet **Actions** > ce wo
 2. Lance le workflow. Le fichier **enjeo-aab-play-store** (app-release.aab) apparaît en bas de la page.
 3. Dans la Play Console : Tests internes > Créer une release > Importer > choisis app-release.aab.
 4. À chaque nouvel envoi, relance le workflow : le numéro de build augmente tout seul.
+
+## Version 2.0
+
+- Parcours personnalisable : le joueur choisit les lieux de A à G (G = chef-lieu de province).
+- Bus et bornes en relief (3D isométrique dessinée en code).
+- Photos des lieux : voir `PHOTOS-A-AJOUTER.md`.
+- Les règles du jeu sont inchangées.

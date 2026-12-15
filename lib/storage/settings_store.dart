@@ -25,6 +25,13 @@ class SettingsStore {
     await _p?.setString('lang', v);
   }
 
+  /// Parcours choisi (7 identifiants de lieux séparés par des virgules).
+  static String get route => _p?.getString('route') ?? '';
+
+  static Future<void> setRoute(String v) async {
+    await _p?.setString('route', v);
+  }
+
   static String playerName(int i) => _p?.getString('name$i') ?? '';
 
   static Future<void> setPlayerName(int i, String v) async {

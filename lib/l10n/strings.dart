@@ -105,7 +105,19 @@ class L10n {
     'about_title': 'À propos',
     'about_text':
         'ENJEO — TAXIBE est un jeu de course inspiré des taxi-brousse de Madagascar. « ENJEO » signifie « Poursuis-moi » en malagasy.',
-    'version': 'Version de test 0.1.0',
+    'version': 'Version 2.0.0',
+    'route_title': 'Ton parcours',
+    'route_hint':
+        'Choisis les lieux de A à G. G doit être un chef-lieu de province.',
+    'slot_start': 'Départ',
+    'slot_stage': 'Étape',
+    'slot_goal': 'Arrivée (chef-lieu de province)',
+    'pick_place': 'Choisis un lieu',
+    'pick_capital': 'Choisis un chef-lieu de province',
+    'route_default': 'Parcours par défaut',
+    'route_random': 'Au hasard',
+    'arrived_at': 'Arrivée à {place} !',
+    'photo_credits': 'Crédits photos',
   };
 
   static const Map<String, String> _mg = {
@@ -182,6 +194,18 @@ class L10n {
     'about_title': 'Momba ny lalao',
     'about_text':
         'ENJEO — TAXIBE dia lalao fifaninanana nahazo aingam-panahy avy amin’ny taxi-be eto Madagasikara.',
-    'version': 'Dikan-teny fitsapana 0.1.0',
+    'version': 'Dikan-teny 2.0.0',
+    'route_title': 'Ny lalanao',
+    'route_hint':
+        'Fidio ny toerana hodiavina, manomboka amin’ny A ka hatrany G. Ny G dia tsy maintsy renivohitry ny faritany.',
+    'slot_start': 'Toerana fiandohana',
+    'slot_stage': 'Dingana',
+    'slot_goal': 'Renivohitry ny faritany (farany)',
+    'pick_place': 'Misafidiana toerana',
+    'pick_capital': 'Misafidiana renivohitry ny faritany',
+    'route_default': 'Lalana mahazatra',
+    'route_random': 'Kisendrasendra',
+    'arrived_at': 'Tonga any {place} !',
+    'photo_credits': 'Sary',
   };
 }

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
 import '../models.dart';
+import '../route/route_config.dart';
 import '../theme.dart';
 import '../widgets/bus_icon.dart';
 import '../widgets/common.dart';
+import '../widgets/place_photo.dart';
 import 'game_screen.dart';
 
 class VictoryScreen extends StatelessWidget {
@@ -19,16 +21,28 @@ class VictoryScreen extends StatelessWidget {
       body: Backdrop(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: SingleChildScrollView(
+            child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
+              SizedBox(
+                height: 130,
+                width: double.infinity,
+                child: PlacePhoto(place: RouteConfig.current.place(6), radius: 20),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                RouteConfig.current.place(6).name,
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+              ),
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0.0, end: 1.0),
                 duration: const Duration(milliseconds: 1000),
                 curve: Curves.elasticOut,
                 builder: (context, t, child) =>
                     Transform.scale(scale: t, child: child),
-                child: const Text('🏆', style: TextStyle(fontSize: 96)),
+                child: const Text('🏆', style: TextStyle(fontSize: 64)),
               ),
               const SizedBox(height: 12),
               Text(
@@ -79,6 +93,7 @@ class VictoryScreen extends StatelessWidget {
                     Navigator.of(context).popUntil((r) => r.isFirst),
               ),
             ],
+          ),
           ),
         ),
       ),

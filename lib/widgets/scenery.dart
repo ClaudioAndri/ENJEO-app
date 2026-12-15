@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../l10n/strings.dart';
+import '../route/route_config.dart';
 import 'board_geometry.dart';
 import 'scenery_objects.dart';
 
@@ -50,7 +51,7 @@ class _Item {
   final void Function() draw;
 }
 
-int _regionOf(int row) => row == 6 ? 0 : 5 - row;
+int _regionOf(int row) => RouteConfig.current.biomeOfRow(row);
 
 double _clampD(double v, double lo, double hi) =>
     v < lo ? lo : (v > hi ? hi : v);

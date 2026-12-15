@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../game_logic/engine.dart';
-import '../l10n/strings.dart';
+import '../route/route_config.dart';
 import 'board_geometry.dart';
 import 'scenery.dart';
 
@@ -143,7 +143,7 @@ class BoardPainter extends CustomPainter {
     if (pos == goalPos) {
       _paintGoal(canvas, c);
     } else if (isPra(pos)) {
-      _cylinder(canvas, c, rx, ry, 4, const Color(0xFFE5383B), const Color(0xFF8F1D22));
+      _cylinder(canvas, c, rx, ry, 6, const Color(0xFFE5383B), const Color(0xFF8F1D22));
       _text(canvas, '!', c, rx * 1.3, Colors.white, weight: FontWeight.w900);
       // panneau de police dressé au-dessus de la borne
       final pole = Paint()
@@ -165,11 +165,11 @@ class BoardPainter extends CustomPainter {
       canvas.drawCircle(sign.translate(-5, -13), 2.6, _f(const Color(0xFF2D7DFF)));
       canvas.drawCircle(sign.translate(5, -13), 2.6, _f(const Color(0xFFFF3B3B)));
     } else if (local == segLen) {
-      _cylinder(canvas, c, rx * 1.12, ry * 1.12, 4, const Color(0xFFF28C28),
+      _cylinder(canvas, c, rx * 1.12, ry * 1.12, 6, const Color(0xFFF28C28),
           const Color(0xFFA85A12));
       _text(canvas, 'BCDEFG'[r], c, rx * 1.35, Colors.white, weight: FontWeight.w900);
     } else {
-      _cylinder(canvas, c, rx, ry, 3.5, const Color(0xFFFFF4DE), const Color(0xFFC9B48E));
+      _cylinder(canvas, c, rx, ry, 5.5, const Color(0xFFFFF4DE), const Color(0xFFC9B48E));
       _text(canvas, '$local', c, rx * 1.05, const Color(0xFF3B3226));
     }
   }
@@ -210,19 +210,28 @@ class BoardPainter extends CustomPainter {
 
   // ───────────────────── étiquettes d'étape ─────────────────────
 
-  void _paintLabels(Canvas canvas) {
-    for (var r = 0; r < segmentCount; r++) {
-      final row = 5 - r;
-      final label =
-          '${'ABCDEF'[r]} → ${'BCDEFG'[r]}  ·  ${L10n.tr('region_$r')}';
-      final tp = TextPainter(
+  TextPainter _labelPainter(String label, double size) => TextPainter(
         text: TextSpan(
           text: label,
-          style: const TextStyle(
-              fontSize: 10.5, color: Colors.white, fontWeight: FontWeight.w800),
+          style: TextStyle(
+              fontSize: size, color: Colors.white, fontWeight: FontWeight.w800),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
+
+  void _paintLabels(Canvas canvas) {
+    for (var r = 0; r < segmentCount; r++) {
+      final row = 5 - r;
+      final route = RouteConfig.current;
+      final label = '${'ABCDEF'[r]} ${route.place(r).name}  →  '
+          '${'BCDEFG'[r]} ${route.place(r + 1).name}';
+      var fs = 10.5;
+      var tp = _labelPainter(label, fs);
+      final maxW = g.width - 40;
+      if (tp.width > maxW) {
+        fs = fs * maxW / tp.width;
+        tp = _labelPainter(label, fs);
+      }
       // En haut de la bande de décor de l'étape (le décor est au-dessus de sa route).
       final cy = g.gapTop(row) + 8;
       final pill = RRect.fromRectAndRadius(

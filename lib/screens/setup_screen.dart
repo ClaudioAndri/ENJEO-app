@@ -6,7 +6,7 @@ import '../storage/settings_store.dart';
 import '../theme.dart';
 import '../widgets/bus_icon.dart';
 import '../widgets/common.dart';
-import 'game_screen.dart';
+import 'route_screen.dart';
 
 /// [choice] = 1 (contre l'ordinateur) ou 2..4 (joueurs humains).
 class SetupScreen extends StatefulWidget {
@@ -71,7 +71,7 @@ class _SetupScreenState extends State<SetupScreen> {
       ));
     }
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => GameScreen(players: players)),
+      MaterialPageRoute(builder: (_) => RouteScreen(players: players)),
     );
   }
 

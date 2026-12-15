@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Taxi-brousse dessiné par code, avec dégradés pour un rendu en volume.
+/// Taxi-brousse « jouet » en 3D (projection oblique) dessiné par code :
+/// face latérale, toit et face avant visibles, passagers sur le toit.
 /// Le bus regarde vers la droite ; retourner horizontalement pour l'autre sens.
 class BusIcon extends StatelessWidget {
   const BusIcon({
@@ -24,6 +25,15 @@ class BusIcon extends StatelessWidget {
   }
 }
 
+const List<Color> _passengers = [
+  Color(0xFFA05ADC),
+  Color(0xFFE64646),
+  Color(0xFF46C8E6),
+  Color(0xFFFAC828),
+  Color(0xFF5AC85A),
+  Color(0xFFF06EAA),
+];
+
 class _BusPainter extends CustomPainter {
   _BusPainter(this.color, this.dark);
   final Color color;
@@ -33,105 +43,138 @@ class _BusPainter extends CustomPainter {
   void paint(Canvas canvas, Size s) {
     final w = s.width;
     final h = s.height;
-    final light = Color.lerp(color, Colors.white, 0.38)!;
-
-    // bagages sur la galerie de toit
-    const bagColors = [Color(0xFFE8C07D), Color(0xFF8FB5A0), Color(0xFFC9785C)];
-    final bagW = w * 0.17;
-    for (var k = 0; k < 3; k++) {
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * 0.13 + k * w * 0.2, h * 0.01, bagW, h * 0.15),
-          Radius.circular(h * 0.04),
-        ),
-        Paint()..color = bagColors[k],
-      );
+    double x(double v) => v * w;
+    double y(double v) => v * h;
+    Offset p(double a, double b) => Offset(a * w, b * h);
+    Path poly(List<Offset> pts) {
+      final path = Path()..moveTo(pts.first.dx, pts.first.dy);
+      for (var i = 1; i < pts.length; i++) {
+        path.lineTo(pts[i].dx, pts[i].dy);
+      }
+      return path..close();
     }
-    // galerie + corde
-    canvas.drawRect(
-      Rect.fromLTWH(w * 0.1, h * 0.14, w * 0.68, h * 0.035),
-      Paint()..color = dark,
+
+    final light = Color.lerp(color, Colors.white, 0.4)!;
+    final mid = Color.lerp(color, dark, 0.5)!;
+    const glassColor = Color(0xFFBEE4F5);
+
+    // ombre au sol
+    canvas.drawOval(
+      Rect.fromLTRB(x(0.02), y(0.86), x(0.96), y(0.99)),
+      Paint()..color = const Color(0x46000000),
     );
 
-    // carrosserie en dégradé
-    final bodyRect = Rect.fromLTWH(0, h * 0.17, w, h * 0.63);
-    final body = RRect.fromRectAndRadius(bodyRect, Radius.circular(h * 0.16));
+    // face supérieure (toit)
+    canvas.drawPath(
+      poly([p(0.03, 0.40), p(0.69, 0.40), p(0.93, 0.28), p(0.27, 0.28)]),
+      Paint()..color = light,
+    );
+    // face avant
+    canvas.drawPath(
+      poly([p(0.69, 0.40), p(0.93, 0.28), p(0.93, 0.72), p(0.69, 0.84)]),
+      Paint()..color = mid,
+    );
+
+    // face latérale en dégradé
+    final sideRect = Rect.fromLTRB(x(0.03), y(0.40), x(0.69), y(0.84));
+    final side = RRect.fromRectAndRadius(sideRect, Radius.circular(x(0.05)));
     canvas.drawRRect(
-      body,
+      side,
       Paint()
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [light, color, dark],
           stops: const [0.0, 0.45, 1.0],
-        ).createShader(bodyRect),
+        ).createShader(sideRect),
     );
     canvas.drawRRect(
-      body,
+      side,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = h * 0.045
+        ..strokeWidth = x(0.012)
         ..color = dark,
     );
 
-    // reflet sur le toit
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.06, h * 0.2, w * 0.7, h * 0.04),
-        Radius.circular(h * 0.02),
-      ),
-      Paint()..color = const Color(0x66FFFFFF),
+    // fenêtres latérales
+    final glass = Paint()..color = glassColor;
+    final glassEdge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = x(0.006)
+      ..color = dark;
+    for (var i = 0; i < 4; i++) {
+      final r = RRect.fromRectAndRadius(
+        Rect.fromLTRB(x(0.08 + i * 0.14), y(0.47), x(0.19 + i * 0.14), y(0.61)),
+        Radius.circular(x(0.02)),
+      );
+      canvas.drawRRect(r, glass);
+      canvas.drawRRect(r, glassEdge);
+    }
+
+    // bande blanche
+    canvas.drawRect(
+      Rect.fromLTRB(x(0.04), y(0.68), x(0.68), y(0.70)),
+      Paint()..color = const Color(0xE6FFFFFF),
     );
 
-    // vitres
-    final glass = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [Color(0xFFEAF8FF), Color(0xFF9BCBE3)],
-      ).createShader(Rect.fromLTWH(0, h * 0.28, w, h * 0.22));
-    for (var i = 0; i < 3; i++) {
+    // pare-brise sur la face avant
+    canvas.drawPath(
+      poly([p(0.72, 0.435), p(0.90, 0.345), p(0.90, 0.52), p(0.72, 0.585)]),
+      glass,
+    );
+    // pare-chocs et phares
+    canvas.drawPath(
+      poly([p(0.69, 0.80), p(0.93, 0.68), p(0.93, 0.72), p(0.69, 0.84)]),
+      Paint()..color = const Color(0xFF96969E),
+    );
+    final lamp = Paint()..color = const Color(0xFFFFEC96);
+    canvas.drawOval(Rect.fromLTRB(x(0.723), y(0.64), x(0.767), y(0.72)), lamp);
+    canvas.drawOval(Rect.fromLTRB(x(0.843), y(0.58), x(0.887), y(0.66)), lamp);
+
+    // roues
+    final tyre = Paint()..color = const Color(0xFF19191E);
+    final hub = Paint()..color = const Color(0xFFD0D0D6);
+    for (final cx in [0.20, 0.52]) {
+      canvas.drawOval(
+          Rect.fromLTRB(x(cx - 0.095), y(0.71), x(cx + 0.095), y(0.97)), tyre);
+      canvas.drawOval(
+          Rect.fromLTRB(x(cx - 0.04), y(0.785), x(cx + 0.04), y(0.895)), hub);
+    }
+
+    // passagers sur le toit (bras en l'air)
+    for (var i = 0; i < _passengers.length; i++) {
+      final c = _passengers[i];
+      final d = Color.lerp(c, Colors.black, 0.25)!;
+      final cx = 0.20 + i * 0.105;
+      const base = 0.355;
+      final arm = Paint()
+        ..color = c
+        ..strokeWidth = x(0.018)
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(p(cx - 0.03, base - 0.13), p(cx - 0.062, base - 0.23), arm);
+      canvas.drawLine(p(cx + 0.03, base - 0.13), p(cx + 0.062, base - 0.23), arm);
+      final body = RRect.fromRectAndRadius(
+        Rect.fromLTRB(x(cx - 0.032), y(base - 0.17), x(cx + 0.032), y(base)),
+        Radius.circular(x(0.03)),
+      );
+      canvas.drawRRect(body, Paint()..color = c);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromLTWH(w * (0.08 + i * 0.22), h * 0.28, w * 0.18, h * 0.21),
-          Radius.circular(h * 0.04),
-        ),
-        glass,
+        body,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = x(0.005)
+          ..color = d,
+      );
+      final head = Rect.fromLTRB(x(cx - 0.036), y(base - 0.29), x(cx + 0.036), y(base - 0.29 + 0.13));
+      canvas.drawOval(head, Paint()..color = Color.lerp(c, Colors.white, 0.15)!);
+      canvas.drawOval(
+        head,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = x(0.005)
+          ..color = d,
       );
     }
-    // pare-brise incliné
-    final windshield = Path()
-      ..moveTo(w * 0.76, h * 0.28)
-      ..lineTo(w * 0.92, h * 0.28)
-      ..lineTo(w * 0.96, h * 0.5)
-      ..lineTo(w * 0.76, h * 0.5)
-      ..close();
-    canvas.drawPath(windshield, glass);
-
-    // bande blanche + bas de caisse
-    canvas.drawRect(
-      Rect.fromLTWH(w * 0.03, h * 0.55, w * 0.94, h * 0.05),
-      Paint()..color = const Color(0xD9FFFFFF),
-    );
-    canvas.drawRect(
-      Rect.fromLTWH(w * 0.02, h * 0.68, w * 0.96, h * 0.09),
-      Paint()..color = const Color(0x33000000),
-    );
-
-    // roues avec ombre dans le passage de roue
-    final wheel = Paint()..color = const Color(0xFF1E1E22);
-    final hub = Paint()..color = const Color(0xFFD0D0D6);
-    for (final cx in [w * 0.24, w * 0.76]) {
-      canvas.drawCircle(Offset(cx, h * 0.82), h * 0.19, Paint()..color = const Color(0x55000000));
-      canvas.drawCircle(Offset(cx, h * 0.84), h * 0.15, wheel);
-      canvas.drawCircle(Offset(cx, h * 0.84), h * 0.065, hub);
-    }
-
-    // phare + pare-chocs
-    canvas.drawCircle(Offset(w * 0.975, h * 0.62), h * 0.055,
-        Paint()..color = const Color(0xFFFFE680));
-    canvas.drawRect(Rect.fromLTWH(w * 0.93, h * 0.7, w * 0.07, h * 0.05),
-        Paint()..color = const Color(0xFF8A8A92));
   }
 
   @override
