@@ -34,6 +34,12 @@ jobs:
           sed -i -E 's/(applicationId[ =]+)"[^"]*"/\1"com.enjeo.app"/' android/app/build.gradle*
           grep -n "minSdk\|applicationId" android/app/build.gradle* || true
 
+      - name: Icône de l'application
+        run: |
+          cp -r android_icons/res/. android/app/src/main/res/
+          sed -i 's|android:icon="[^"]*"|android:icon="@mipmap/ic_launcher"|' android/app/src/main/AndroidManifest.xml
+          grep -n "android:icon" android/app/src/main/AndroidManifest.xml
+
       - name: Dépendances
         run: flutter pub get
 
