@@ -62,7 +62,7 @@ jobs:
 
       # Le numéro de build augmente à chaque lancement : Google Play l'exige à chaque envoi.
       - name: Construire l'AAB
-        run: flutter build appbundle --release --build-name=2.0.0 --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release --build-name=2.0.1 --build-number=${{ github.run_number }}
 
       - name: Signer l'AAB avec la clé d'envoi
         env:
