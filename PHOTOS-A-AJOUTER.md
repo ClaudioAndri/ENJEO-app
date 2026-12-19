@@ -15,7 +15,7 @@ Chaque lieu peut avoir une photo. Sans photo, un paysage dessiné s'affiche : le
 
 Je n'ai pas pu vérifier les licences des photos moi-même : c'est à toi de contrôler la licence de chaque photo avant de l'ajouter.
 
-## Liste des lieux
+## Liste des lieux (villes des routes nationales)
 
 | Fichier | Lieu | Chef-lieu | Recherche d'images libres |
 |---|---|---|---|
@@ -25,21 +25,30 @@ Je n'ai pas pu vérifier les licences des photos moi-même : c'est à toi de con
 | fianarantsoa.jpg | Fianarantsoa | oui | https://commons.wikimedia.org/w/index.php?search=Fianarantsoa+Madagascar&title=Special:MediaSearch&type=image |
 | toliara.jpg | Toliara | oui | https://commons.wikimedia.org/w/index.php?search=Toliara+Madagascar&title=Special:MediaSearch&type=image |
 | toamasina.jpg | Toamasina | oui | https://commons.wikimedia.org/w/index.php?search=Toamasina+Madagascar&title=Special:MediaSearch&type=image |
-| ambohimanga.jpg | Ambohimanga |  | https://commons.wikimedia.org/w/index.php?search=Ambohimanga+Madagascar&title=Special:MediaSearch&type=image |
-| ampefy.jpg | Ampefy |  | https://commons.wikimedia.org/w/index.php?search=Ampefy+Madagascar&title=Special:MediaSearch&type=image |
+| behenjy.jpg | Behenjy |  | https://commons.wikimedia.org/w/index.php?search=Behenjy+Madagascar&title=Special:MediaSearch&type=image |
+| ambatolampy.jpg | Ambatolampy |  | https://commons.wikimedia.org/w/index.php?search=Ambatolampy+Madagascar&title=Special:MediaSearch&type=image |
 | antsirabe.jpg | Antsirabe |  | https://commons.wikimedia.org/w/index.php?search=Antsirabe+Madagascar&title=Special:MediaSearch&type=image |
 | ambositra.jpg | Ambositra |  | https://commons.wikimedia.org/w/index.php?search=Ambositra+Madagascar&title=Special:MediaSearch&type=image |
-| ranomafana.jpg | Ranomafana |  | https://commons.wikimedia.org/w/index.php?search=Ranomafana+Madagascar&title=Special:MediaSearch&type=image |
+| ambohimahasoa.jpg | Ambohimahasoa |  | https://commons.wikimedia.org/w/index.php?search=Ambohimahasoa+Madagascar&title=Special:MediaSearch&type=image |
+| ambalavao.jpg | Ambalavao |  | https://commons.wikimedia.org/w/index.php?search=Ambalavao+Madagascar&title=Special:MediaSearch&type=image |
+| ankaramena.jpg | Ankaramena |  | https://commons.wikimedia.org/w/index.php?search=Ankaramena+Madagascar&title=Special:MediaSearch&type=image |
+| ihosy.jpg | Ihosy |  | https://commons.wikimedia.org/w/index.php?search=Ihosy+Madagascar&title=Special:MediaSearch&type=image |
+| isalo.jpg | Isalo (Ranohira) |  | https://commons.wikimedia.org/w/index.php?search=Isalo+%28Ranohira%29+Madagascar&title=Special:MediaSearch&type=image |
+| sakaraha.jpg | Sakaraha |  | https://commons.wikimedia.org/w/index.php?search=Sakaraha+Madagascar&title=Special:MediaSearch&type=image |
+| andranovory.jpg | Andranovory |  | https://commons.wikimedia.org/w/index.php?search=Andranovory+Madagascar&title=Special:MediaSearch&type=image |
+| manjakandriana.jpg | Manjakandriana |  | https://commons.wikimedia.org/w/index.php?search=Manjakandriana+Madagascar&title=Special:MediaSearch&type=image |
+| moramanga.jpg | Moramanga |  | https://commons.wikimedia.org/w/index.php?search=Moramanga+Madagascar&title=Special:MediaSearch&type=image |
 | andasibe.jpg | Andasibe |  | https://commons.wikimedia.org/w/index.php?search=Andasibe+Madagascar&title=Special:MediaSearch&type=image |
-| ambre.jpg | Montagne d’Ambre |  | https://commons.wikimedia.org/w/index.php?search=Montagne+d%E2%80%99Ambre+Madagascar&title=Special:MediaSearch&type=image |
-| andringitra.jpg | Andringitra |  | https://commons.wikimedia.org/w/index.php?search=Andringitra+Madagascar&title=Special:MediaSearch&type=image |
-| isalo.jpg | Massif de l’Isalo |  | https://commons.wikimedia.org/w/index.php?search=Massif+de+l%E2%80%99Isalo+Madagascar&title=Special:MediaSearch&type=image |
-| bemaraha.jpg | Tsingy de Bemaraha |  | https://commons.wikimedia.org/w/index.php?search=Tsingy+de+Bemaraha+Madagascar&title=Special:MediaSearch&type=image |
-| ankarana.jpg | Ankarana |  | https://commons.wikimedia.org/w/index.php?search=Ankarana+Madagascar&title=Special:MediaSearch&type=image |
-| nosybe.jpg | Nosy Be |  | https://commons.wikimedia.org/w/index.php?search=Nosy+Be+Madagascar&title=Special:MediaSearch&type=image |
-| nosyboraha.jpg | Sainte-Marie |  | https://commons.wikimedia.org/w/index.php?search=Sainte-Marie+Madagascar&title=Special:MediaSearch&type=image |
-| iranja.jpg | Nosy Iranja |  | https://commons.wikimedia.org/w/index.php?search=Nosy+Iranja+Madagascar&title=Special:MediaSearch&type=image |
-| ifaty.jpg | Ifaty |  | https://commons.wikimedia.org/w/index.php?search=Ifaty+Madagascar&title=Special:MediaSearch&type=image |
-| tolagnaro.jpg | Fort-Dauphin |  | https://commons.wikimedia.org/w/index.php?search=Fort-Dauphin+Madagascar&title=Special:MediaSearch&type=image |
-| morondava.jpg | Morondava |  | https://commons.wikimedia.org/w/index.php?search=Morondava+Madagascar&title=Special:MediaSearch&type=image |
-| baobabs.jpg | Allée des Baobabs |  | https://commons.wikimedia.org/w/index.php?search=All%C3%A9e+des+Baobabs+Madagascar&title=Special:MediaSearch&type=image |
+| beforona.jpg | Beforona |  | https://commons.wikimedia.org/w/index.php?search=Beforona+Madagascar&title=Special:MediaSearch&type=image |
+| brickaville.jpg | Brickaville |  | https://commons.wikimedia.org/w/index.php?search=Brickaville+Madagascar&title=Special:MediaSearch&type=image |
+| ankazobe.jpg | Ankazobe |  | https://commons.wikimedia.org/w/index.php?search=Ankazobe+Madagascar&title=Special:MediaSearch&type=image |
+| andriba.jpg | Andriba |  | https://commons.wikimedia.org/w/index.php?search=Andriba+Madagascar&title=Special:MediaSearch&type=image |
+| maevatanana.jpg | Maevatanana |  | https://commons.wikimedia.org/w/index.php?search=Maevatanana+Madagascar&title=Special:MediaSearch&type=image |
+| ambondromamy.jpg | Ambondromamy |  | https://commons.wikimedia.org/w/index.php?search=Ambondromamy+Madagascar&title=Special:MediaSearch&type=image |
+| marovoay.jpg | Marovoay |  | https://commons.wikimedia.org/w/index.php?search=Marovoay+Madagascar&title=Special:MediaSearch&type=image |
+| mampikony.jpg | Mampikony |  | https://commons.wikimedia.org/w/index.php?search=Mampikony+Madagascar&title=Special:MediaSearch&type=image |
+| portberge.jpg | Port-Bergé |  | https://commons.wikimedia.org/w/index.php?search=Port-Berg%C3%A9+Madagascar&title=Special:MediaSearch&type=image |
+| antsohihy.jpg | Antsohihy |  | https://commons.wikimedia.org/w/index.php?search=Antsohihy+Madagascar&title=Special:MediaSearch&type=image |
+| maromandia.jpg | Maromandia |  | https://commons.wikimedia.org/w/index.php?search=Maromandia+Madagascar&title=Special:MediaSearch&type=image |
+| ambanja.jpg | Ambanja |  | https://commons.wikimedia.org/w/index.php?search=Ambanja+Madagascar&title=Special:MediaSearch&type=image |
+| ambilobe.jpg | Ambilobe |  | https://commons.wikimedia.org/w/index.php?search=Ambilobe+Madagascar&title=Special:MediaSearch&type=image |

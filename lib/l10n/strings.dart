@@ -105,17 +105,17 @@ class L10n {
     'about_title': 'À propos',
     'about_text':
         'ENJEO — TAXIBE est un jeu de course inspiré des taxi-brousse de Madagascar. « ENJEO » signifie « Poursuis-moi » en malagasy.',
-    'version': 'Version 2.0.0',
+    'version': 'Version 2.0.1',
     'route_title': 'Ton parcours',
     'route_hint':
-        'Choisis les lieux de A à G. G doit être un chef-lieu de province.',
+        'Choisis le départ (A) et l’arrivée (G), deux chefs-lieux de province. Les étapes suivent la route nationale.',
     'slot_start': 'Départ',
-    'slot_stage': 'Étape',
+    'slot_stage': 'Étape sur la route',
     'slot_goal': 'Arrivée (chef-lieu de province)',
     'pick_place': 'Choisis un lieu',
     'pick_capital': 'Choisis un chef-lieu de province',
     'route_default': 'Parcours par défaut',
-    'route_random': 'Au hasard',
+    'route_swap': 'Inverser le sens',
     'arrived_at': 'Arrivée à {place} !',
     'photo_credits': 'Crédits photos',
   };
@@ -194,17 +194,17 @@ class L10n {
     'about_title': 'Momba ny lalao',
     'about_text':
         'ENJEO — TAXIBE dia lalao fifaninanana nahazo aingam-panahy avy amin’ny taxi-be eto Madagasikara.',
-    'version': 'Dikan-teny 2.0.0',
+    'version': 'Dikan-teny 2.0.1',
     'route_title': 'Ny lalanao',
     'route_hint':
-        'Fidio ny toerana hodiavina, manomboka amin’ny A ka hatrany G. Ny G dia tsy maintsy renivohitry ny faritany.',
+        'Fidio ny fiaingana (A) sy ny toerana farany (G), renivohitry ny faritany roa. Ny dingana dia manaraka ny lalam-pirenena.',
     'slot_start': 'Toerana fiandohana',
-    'slot_stage': 'Dingana',
+    'slot_stage': 'Dingana eo amin’ny lalana',
     'slot_goal': 'Renivohitry ny faritany (farany)',
     'pick_place': 'Misafidiana toerana',
     'pick_capital': 'Misafidiana renivohitry ny faritany',
     'route_default': 'Lalana mahazatra',
-    'route_random': 'Kisendrasendra',
+    'route_swap': 'Hamadika ny lalana',
     'arrived_at': 'Tonga any {place} !',
     'photo_credits': 'Sary',
   };

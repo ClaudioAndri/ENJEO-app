@@ -3,28 +3,59 @@ import 'package:enjeo/route/places.dart';
 import 'package:enjeo/route/route_config.dart';
 
 void main() {
+  final capitals = kPlaces.where((p) => p.capital).toList();
+
   test('catalogue : identifiants uniques, 6 chefs-lieux', () {
     expect(kPlaces.map((p) => p.id).toSet().length, kPlaces.length);
-    expect(kPlaces.where((p) => p.capital).length, 6);
+    expect(capitals.length, 6);
     for (final p in kPlaces) {
       expect(p.biome, inInclusiveRange(0, 5));
     }
   });
 
-  test('parcours par défaut valide, G = chef-lieu', () {
-    final r = RouteConfig.defaultRoute();
-    expect(r.isValid, isTrue);
-    expect(r.place(6).capital, isTrue);
-    expect(RouteConfig.parse(r.encode()).ids, r.ids);
+  test('Antananarivo → Toliara suit la RN7', () {
+    final r = RouteConfig.between('antananarivo', 'toliara')!;
+    expect(r.ids, [
+      'antananarivo',
+      'antsirabe',
+      'ambositra',
+      'fianarantsoa',
+      'ihosy',
+      'isalo',
+      'toliara',
+    ]);
   });
 
-  test('parcours invalides refusés', () {
-    final r = RouteConfig.defaultRoute();
-    expect(r.withPlace(6, 'isalo').isValid, isFalse); // G non chef-lieu
-    expect(r.withPlace(1, 'antananarivo').isValid, isFalse); // doublon
-    // un parcours enregistré invalide est remplacé par le parcours par défaut
-    expect(RouteConfig.parse('x,y').ids, r.ids);
-    expect(RouteConfig.parse(null).ids, r.ids);
+  test('chaque couple de chefs-lieux donne un parcours valide', () {
+    for (final a in capitals) {
+      for (final b in capitals) {
+        final r = RouteConfig.between(a.id, b.id);
+        if (a.id == b.id) {
+          expect(r, isNull);
+        } else {
+          expect(r, isNotNull, reason: '${a.id} → ${b.id}');
+          expect(r!.isValid, isTrue, reason: '${a.id} → ${b.id}');
+          expect(r.ids.first, a.id);
+          expect(r.ids.last, b.id);
+        }
+      }
+    }
+  });
+
+  test('le sens inverse repasse par les mêmes villes si le trajet est court', () {
+    final ab = RouteConfig.between('antananarivo', 'fianarantsoa')!;
+    final ba = RouteConfig.between('fianarantsoa', 'antananarivo')!;
+    expect(ba.ids, ab.ids.reversed.toList());
+  });
+
+  test('enregistrement et valeurs invalides', () {
+    final r = RouteConfig.between('toamasina', 'mahajanga')!;
+    expect(RouteConfig.parse(r.encode()).ids, r.ids);
+    final d = RouteConfig.defaultRoute().ids;
+    expect(RouteConfig.parse('x,y').ids, d);
+    expect(RouteConfig.parse('isalo,toliara').ids, d); // A doit être un chef-lieu
+    expect(RouteConfig.parse(null).ids, d);
+    expect(RouteConfig.between('antananarivo', 'isalo'), isNull);
   });
 
   test('décor lié au lieu d\'arrivée de chaque étape', () {
